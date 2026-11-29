@@ -1,110 +1,29 @@
-name: Build Unsigned IPA
+name: Build IPA 1.0.0
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
-    name: Build and upload unsigned IPA
-    runs-on: macos-26
+    runs-on: macos-15
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Show Xcode version
+      - uses: actions/checkout@v4
+      - name: Show Xcode
         run: xcodebuild -version
-
-      - name: Prepare build directories
+      - name: Build unsigned app
         run: |
-          mkdir -p build/derived build/payload/Payload build/assets/out
-
-      - name: Build unsigned arm64 app
+          mkdir -p build/derived
+          xcodebuild -project Redis.xcodeproj -scheme Redis -configuration Release -destination 'generic/platform=iOS' -derivedDataPath build/derived CODE_SIGNING_ALLOWED=NO build
+      - name: Package
         run: |
-          xcodebuild \
-            -project Redis.xcodeproj \
-            -scheme Redis \
-            -configuration Release \
-            -destination 'generic/platform=iOS' \
-            -derivedDataPath build/derived \
-            CODE_SIGNING_ALLOWED=NO \
-            build
-
-      - name: Compile assets and inject icon metadata
-        run: |
-          actool \
-            Redis/Resources/Assets.xcassets \
-            --compile build/assets/out \
-            --output-format human-readable-text \
-            --notices --warnings \
-            --export-dependency-info build/assets/deps \
-            --output-partial-info-plist build/assets/partial.plist \
-            --app-icon AppIcon \
-            --accent-color AccentColor \
-            --compress-pngs \
-            --enable-on-demand-resources YES \
-            --development-region en \
-            --target-device iphone \
-            --target-device ipad \
-            --minimum-deployment-target 17.0 \
-            --platform iphoneos
-
+          mkdir -p build/payload/Payload
           cp -R build/derived/Build/Products/Release-iphoneos/Redis.app build/payload/Payload/Redis.app
-          cp build/assets/out/Assets.car build/payload/Payload/Redis.app/Assets.car
-
-          if [ -f build/assets/out/AppIcon60x60@2x.png ]; then
-            cp build/assets/out/AppIcon60x60@2x.png build/payload/Payload/Redis.app/AppIcon60x60@2x.png
-          fi
-          if [ -f build/assets/out/AppIcon76x76@2x~ipad.png ]; then
-            cp build/assets/out/AppIcon76x76@2x~ipad.png build/payload/Payload/Redis.app/AppIcon76x76@2x~ipad.png
-          fi
-
-          python3 - <<'PY'
-import plistlib
-from pathlib import Path
-
-app_plist = Path('build/payload/Payload/Redis.app/Info.plist')
-partial = Path('build/assets/partial.plist')
-
-with app_plist.open('rb') as f:
-    info = plistlib.load(f)
-with partial.open('rb') as f:
-    part = plistlib.load(f)
-
-for key in ['CFBundleIcons', 'CFBundleIcons~ipad', 'NSAccentColorName']:
-    if key in part:
-        info[key] = part[key]
-
-with app_plist.open('wb') as f:
-    plistlib.dump(info, f)
-PY
-
-      - name: Verify build
-        run: |
-          file build/payload/Payload/Redis.app/Redis
-          codesign -dv build/payload/Payload/Redis.app 2>&1 || true
-
-      - name: Package IPA
-        run: |
           cd build/payload
-          zip -qry "../../Redis-unsigned-1.0.0.ipa" Payload
-
-      - name: Create GitHub Release
-        uses: softprops/action-gh-release@v2
+          zip -qry ../../Redis-unsigned-1.0.0.ipa Payload
+      - uses: actions/upload-artifact@v4
         with:
-          tag_name: ${{ github.ref_name }}
-          name: Redis 1.0.0
-          body: |
-            Redis iOS 客户端 1.0.0 初始包
-
-            - Bundle ID: com.oaife.redis
-            - 未签名 IPA，适用于侧载
-            - arm64 / iOS 17.0+
-          files: Redis-unsigned-1.0.0.ipa
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: Redis-unsigned-1.0.0
+          path: Redis-unsigned-1.0.0.ipa
