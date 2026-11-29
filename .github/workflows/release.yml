@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: macos-15
@@ -50,21 +53,7 @@ jobs:
             cp build/assets/out/AppIcon76x76@2x~ipad.png build/payload/Payload/Redis.app/AppIcon76x76@2x~ipad.png
           fi
 
-          python3 - <<'PY'
-import plistlib
-from pathlib import Path
-app_plist = Path('build/payload/Payload/Redis.app/Info.plist')
-partial = Path('build/assets/partial.plist')
-with app_plist.open('rb') as f:
-    info = plistlib.load(f)
-with partial.open('rb') as f:
-    part = plistlib.load(f)
-for key in ['CFBundleIcons', 'CFBundleIcons~ipad', 'NSAccentColorName']:
-    if key in part:
-        info[key] = part[key]
-with app_plist.open('wb') as f:
-    plistlib.dump(info, f)
-PY
+          python3 scripts/inject_assets_plist.py build/payload/Payload/Redis.app/Info.plist build/assets/partial.plist
 
       - name: Verify build
         run: |
