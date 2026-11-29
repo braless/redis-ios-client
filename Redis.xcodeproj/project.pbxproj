@@ -1,0 +1,377 @@
+// !$*UTF8*$!
+{
+	archiveVersion = "1";
+	classes = {
+	};
+	objectVersion = "60";
+	objects = {
+		"50745FE579F743B58FC8F6D6" = {
+			isa = "PBXGroup";
+			children = (
+				"CEA3F628AEB14F68BAF884A1",
+				"2614CC4A8538426DB3B179BE",
+				"39F20B2134AA4C4F8DFA980D",
+				"F06DD648EB6749CFA780070A",
+				"9891F53FAE014C3F8B6D74B2",
+				"74293A6F9B8C4FE1BDF00FE2",
+			);
+			sourceTree = "<group>";
+		};
+		CEA3F628AEB14F68BAF884A1 = {
+			isa = "PBXGroup";
+			name = "App";
+			sourceTree = "<group>";
+			children = (
+				"528CC612916B4866962AD731",
+			);
+		};
+		"528CC612916B4866962AD731" = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/App/RedisApp.swift";
+			sourceTree = "<group>";
+		};
+		DB841007B5F447FF9D2C91C0 = {
+			isa = "PBXBuildFile";
+			fileRef = "528CC612916B4866962AD731";
+		};
+		"2614CC4A8538426DB3B179BE" = {
+			isa = "PBXGroup";
+			name = "Models";
+			sourceTree = "<group>";
+			children = (
+				"1E54E0DF13E84BB4BF08F340",
+				"93CFD3AB99F24FA0A0799BE9",
+			);
+		};
+		"1E54E0DF13E84BB4BF08F340" = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/Models/KeyTreeBuilder.swift";
+			sourceTree = "<group>";
+		};
+		BAEE2E5BDD454428B01F76E4 = {
+			isa = "PBXBuildFile";
+			fileRef = "1E54E0DF13E84BB4BF08F340";
+		};
+		"93CFD3AB99F24FA0A0799BE9" = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/Models/RedisModels.swift";
+			sourceTree = "<group>";
+		};
+		"5F8AEEF9E6A54B69AF406E7A" = {
+			isa = "PBXBuildFile";
+			fileRef = "93CFD3AB99F24FA0A0799BE9";
+		};
+		"39F20B2134AA4C4F8DFA980D" = {
+			isa = "PBXGroup";
+			name = "Network";
+			sourceTree = "<group>";
+			children = (
+				"ACB3E9477BB348D1B08166D1",
+			);
+		};
+		ACB3E9477BB348D1B08166D1 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/Network/RedisClient.swift";
+			sourceTree = "<group>";
+		};
+		"3EF498F30CA84506A249FB17" = {
+			isa = "PBXBuildFile";
+			fileRef = "ACB3E9477BB348D1B08166D1";
+		};
+		F06DD648EB6749CFA780070A = {
+			isa = "PBXGroup";
+			name = "Views";
+			sourceTree = "<group>";
+			children = (
+				"F5133A996707442091F41161",
+				"FDC5712943F2444F99D5A0AF",
+				"C8B2F973C36A4C02A8AC1DA7",
+				"FCCAB3AD4ABA43DD8C2B1BE4",
+				"37A3D2F13ABD459699E7AFE6",
+			);
+		};
+		F5133A996707442091F41161 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/Views/BrowserView.swift";
+			sourceTree = "<group>";
+		};
+		D44FF0CA872741E3A8440514 = {
+			isa = "PBXBuildFile";
+			fileRef = "F5133A996707442091F41161";
+		};
+		FDC5712943F2444F99D5A0AF = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/Views/ConnectionView.swift";
+			sourceTree = "<group>";
+		};
+		C884F25FB6154123BA78E6CA = {
+			isa = "PBXBuildFile";
+			fileRef = "FDC5712943F2444F99D5A0AF";
+		};
+		C8B2F973C36A4C02A8AC1DA7 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/Views/CreateKeyView.swift";
+			sourceTree = "<group>";
+		};
+		DBB4A692B5C740C4943DDBEB = {
+			isa = "PBXBuildFile";
+			fileRef = "C8B2F973C36A4C02A8AC1DA7";
+		};
+		FCCAB3AD4ABA43DD8C2B1BE4 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/Views/KeyDetailView.swift";
+			sourceTree = "<group>";
+		};
+		"67C6E80BCFAE4BCBB0EBECD1" = {
+			isa = "PBXBuildFile";
+			fileRef = "FCCAB3AD4ABA43DD8C2B1BE4";
+		};
+		"37A3D2F13ABD459699E7AFE6" = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "sourcecode.swift";
+			path = "Redis/Views/RedisStore.swift";
+			sourceTree = "<group>";
+		};
+		"257F24C7BDDC48BB80B0B064" = {
+			isa = "PBXBuildFile";
+			fileRef = "37A3D2F13ABD459699E7AFE6";
+		};
+		"9891F53FAE014C3F8B6D74B2" = {
+			isa = "PBXGroup";
+			name = "Resources";
+			sourceTree = "<group>";
+			children = (
+				"DEC32B21DC674D75BCAD1D71",
+			);
+		};
+		DEC32B21DC674D75BCAD1D71 = {
+			isa = "PBXFileReference";
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Redis/Resources/Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		E623ED9ABEB84BE881A0489B = {
+			isa = "PBXBuildFile";
+			fileRef = "DEC32B21DC674D75BCAD1D71";
+		};
+		B35C25145CDA4020A7A28B18 = {
+			isa = "PBXFileReference";
+			explicitFileType = "wrapper.application";
+			includeInIndex = 0;
+			path = "Redis.app";
+			sourceTree = "BUILT_PRODUCTS_DIR";
+		};
+		E21764790AAF43059326219E = {
+			isa = "PBXNativeTarget";
+			buildConfigurationList = "595DB99483C64187A6F327A7";
+			buildPhases = (
+				"C16DABF001DA4FA2AF7C052D",
+				"C75C448CC5BA4D0BA0E174D0",
+				"64AA2AA86FFF41BDA307B640",
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = "Redis";
+			productName = "Redis";
+			productReference = "B35C25145CDA4020A7A28B18";
+			productType = "com.apple.product-type.application";
+		};
+		C16DABF001DA4FA2AF7C052D = {
+			isa = "PBXSourcesBuildPhase";
+			files = (
+				"DB841007B5F447FF9D2C91C0",
+				"BAEE2E5BDD454428B01F76E4",
+				"5F8AEEF9E6A54B69AF406E7A",
+				"3EF498F30CA84506A249FB17",
+				"D44FF0CA872741E3A8440514",
+				"C884F25FB6154123BA78E6CA",
+				"DBB4A692B5C740C4943DDBEB",
+				"67C6E80BCFAE4BCBB0EBECD1",
+				"257F24C7BDDC48BB80B0B064",
+			);
+		};
+		"64AA2AA86FFF41BDA307B640" = {
+			isa = "PBXResourcesBuildPhase";
+			files = (
+				"E623ED9ABEB84BE881A0489B",
+			);
+		};
+		C75C448CC5BA4D0BA0E174D0 = {
+			isa = "PBXFrameworksBuildPhase";
+			files = (
+			);
+		};
+		CF5DF8CA940D401C88B75278 = {
+			isa = "PBXProject";
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 2600;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					E21764790AAF43059326219E = {
+						CreatedOnToolsVersion = 26.0;
+						DevelopmentTeam = "";
+					};
+				};
+			};
+			buildConfigurationList = "37994A0ED13C464A80DB4647";
+			compatibilityVersion = "Xcode 16.0";
+			developmentRegion = "en";
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				"en",
+				"Base",
+				"zh-Hans",
+			);
+			mainGroup = "50745FE579F743B58FC8F6D6";
+			productRefGroup = "74293A6F9B8C4FE1BDF00FE2";
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				"E21764790AAF43059326219E",
+			);
+		};
+		"74293A6F9B8C4FE1BDF00FE2" = {
+			isa = "PBXGroup";
+			children = (
+				"B35C25145CDA4020A7A28B18",
+			);
+			name = "Products";
+			sourceTree = "<group>";
+		};
+		"57E7F90360644265BD03D202" = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				CLANG_ANALYZER_NONNULL = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				CLANG_WARN_DOCUMENTATION_COMMENTS = "YES";
+				COPY_PHASE_STRIP = "NO";
+				ENABLE_STRICT_OBJC_MSGSEND = "YES";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				GCC_C_LANGUAGE_STANDARD = "gnu17";
+				GCC_NO_COMMON_BLOCKS = "YES";
+				GCC_WARN_ABOUT_RETURN_TYPE = "YES_ERROR";
+				GCC_WARN_UNDECLARED_SELECTOR = "YES";
+				GCC_WARN_UNUSED_VARIABLE = "YES";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SDKROOT = "iphoneos";
+				SWIFT_STRICT_CONCURRENCY = "minimal";
+			};
+		};
+		AADA44F3A07C48C9B4B4C447 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = "NO";
+				CLANG_ANALYZER_NONNULL = "YES";
+				CLANG_ENABLE_OBJC_ARC = "YES";
+				COPY_PHASE_STRIP = "YES";
+				ENABLE_NS_ASSERTIONS = "NO";
+				ENABLE_USER_SCRIPT_SANDBOXING = "YES";
+				GCC_C_LANGUAGE_STANDARD = "gnu17";
+				GCC_NO_COMMON_BLOCKS = "YES";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				SDKROOT = "iphoneos";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+			};
+		};
+		"37994A0ED13C464A80DB4647" = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				"57E7F90360644265BD03D202",
+				"AADA44F3A07C48C9B4B4C447",
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+		AE2D9EAC84D245DCAF51FCC9 = {
+			isa = "XCBuildConfiguration";
+			name = "Debug";
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "用于连接局域网内的 Redis 服务器";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = "YES";
+				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.oaife.redis";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = "dwarf";
+				ENABLE_TESTABILITY = "YES";
+				GCC_OPTIMIZATION_LEVEL = "0";
+				MTL_ENABLE_DEBUG_INFO = "INCLUDE_SOURCE";
+				ONLY_ACTIVE_ARCH = "YES";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG";
+			};
+		};
+		D510FFD5C592475888772C15 = {
+			isa = "XCBuildConfiguration";
+			name = "Release";
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "AppIcon";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "用于连接局域网内的 Redis 服务器";
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = "AccentColor";
+				CODE_SIGN_STYLE = "Automatic";
+				CURRENT_PROJECT_VERSION = "1";
+				GENERATE_INFOPLIST_FILE = "YES";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = "YES";
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = "YES";
+				INFOPLIST_KEY_UILaunchScreen_Generation = "YES";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = "17.0";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = "1.0";
+				PRODUCT_BUNDLE_IDENTIFIER = "com.oaife.redis";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = "YES";
+				SWIFT_VERSION = "5.0";
+				TARGETED_DEVICE_FAMILY = "1,2";
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MTL_ENABLE_DEBUG_INFO = "NO";
+				SWIFT_COMPILATION_MODE = "wholemodule";
+				VALIDATE_PRODUCT = "YES";
+			};
+		};
+		"595DB99483C64187A6F327A7" = {
+			isa = "XCConfigurationList";
+			buildConfigurations = (
+				"AE2D9EAC84D245DCAF51FCC9",
+				"D510FFD5C592475888772C15",
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = "Release";
+		};
+	};
+	rootObject = "CF5DF8CA940D401C88B75278";
+}
