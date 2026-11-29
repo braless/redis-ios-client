@@ -3,3 +3,5 @@
 .build_test/
 Redis-unsigned.ipa
 *.ipa
+
+build/
